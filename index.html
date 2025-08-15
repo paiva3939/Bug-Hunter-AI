@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Bug Hunter AI - Revisor de Código</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 30px;
+      text-align: center;
+    }
+    textarea {
+      width: 90%;
+      height: 200px;
+      font-family: monospace;
+      font-size: 14px;
+      padding: 10px;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    #resultado {
+      margin-top: 20px;
+      text-align: left;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>Bug Hunter AI 🐞</h1>
+  <p>Insira seu código abaixo para análise:</p>
+  <textarea id="codigo" placeholder="Cole seu código aqui..."></textarea><br>
+  <button onclick="analisarCodigo()">Analisar Código</button>
+  <div id="resultado"></div>
+
+  <script>
+    async function analisarCodigo() {
+      const codigo = document.getElementById('codigo').value;
+      const resultadoDiv = document.getElementById('resultado');
+
+      if (!codigo.trim()) {
+        resultadoDiv.innerHTML = "<strong>Por favor, insira algum código.</strong>";
+        return;
+      }
+
+      // Simulação de análise com IA (substituir por chamada real de API)
+      const sugestoes = [];
+
+      if (codigo.includes("numbers_list")) {
+        sugestoes.push("⚠️ Variável 'numbers_list' não está definida. Você quis dizer 'numbers'?");
+      }
+      if (codigo.includes("print") && !codigo.includes("()")) {
+        sugestoes.push("⚠️ Função 'print' pode estar mal formatada. Verifique os parênteses.");
+      }
+      if (codigo.includes("== True")) {
+        sugestoes.push("💡 Use apenas 'if condicao:' em vez de 'if condicao == True'.");
+      }
+
+      resultadoDiv.innerHTML = sugestoes.length
+        ? `<strong>Problemas detectados:</strong><ul>${sugestoes.map(s => `<li>${s}</li>`).join('')}</ul>`
+        : "✅ Nenhum problema detectado. Seu código parece estar limpo!";
+    }
+  </script>
+</body>
+</html>
